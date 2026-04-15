@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Arcade Portal</title>
+<style>
+body {
+margin: 0;
+font-family: Arial, sans-serif;
+background: #111;
+color: white;
+}
+
+iframe {
+width: 100%;
+height: 100vh;
+border: none;
+}
+
+/* Floating button */
+#menuBtn {
+position: fixed;
+bottom: 20px;
+right: 20px;
+background: #00c3ff;
+border: none;
+border-radius: 50%;
+width: 60px;
+height: 60px;
+font-size: 24px;
+cursor: pointer;
+}
+
+/* Popup menu */
+#menu {
+position: fixed;
+bottom: 90px;
+right: 20px;
+background: #222;
+padding: 10px;
+border-radius: 10px;
+display: none;
+}
+
+.menu-item {
+display: block;
+padding: 10px;
+cursor: pointer;
+}
+
+.menu-item:hover {
+background: #444;
+}
+
+/* Panels */
+.panel {
+display: none;
+padding: 20px;
+}
+
+.active {
+display: block;
+}
+</style>
+</head>
+
+<body>
+
+<iframe id="viewer" src=""></iframe>
+
+<!-- Floating Button -->
+<button id="menuBtn">☰</button>
+
+<!-- Menu -->
+<div id="menu">
+<div class="menu-item" onclick="openPanel('settings')">Settings</div>
+<div class="menu-item" onclick="openPanel('games')">Games</div>
+<div class="menu-item" onclick="openPanel('browser')">Browser</div>
+</div>
+
+<!-- Panels -->
+<div id="settings" class="panel">
+<h2>Settings</h2>
+<label>
+<input type="checkbox" id="cloakToggle">
+Minimal Mode (hides UI elements)
+</label>
+</div>
+
+<div id="games" class="panel">
+<h2>Games</h2>
+<button onclick="loadGame('https://example.com/game1')">Game 1</button>
+<button onclick="loadGame('https://example.com/game2')">Game 2</button>
+</div>
+
+<div id="browser" class="panel">
+<h2>Browser</h2>
+<button onclick="loadGame('https://www.google.com')">Google</button>
+<button onclick="loadGame('https://duckduckgo.com')">DuckDuckGo</button>
+<button onclick="loadGame('https://bing.com')">Bing</button>
+</div>
+
+<script>
+const menuBtn = document.getElementById("menuBtn");
+const menu = document.getElementById("menu");
+
+menuBtn.onclick = () => {
+menu.style.display = menu.style.display === "block" ? "none" : "block";
+};
+
+function openPanel(id) {
+document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+menu.style.display = "none";
+}
+
+function loadGame(url) {
+document.getElementById("viewer").src = url;
+}
+
+// Simple "minimal mode"
+document.getElementById("cloakToggle").addEventListener("change", function() {
+if (this.checked) {
+document.body.style.background = "black";
+} else {
+document.body.style.background = "#111";
+}
+});
+</script>
+
+</body>
+</html>
